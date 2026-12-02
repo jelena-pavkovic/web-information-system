@@ -10,7 +10,6 @@ Projekat predstavlja osnovni informacioni sistem sa funkcionalnostima:
 - **Registracija** novih korisnika
 - Upravljanje sesijama (PHP sessions) i prikaz poruka o greškama pri neuspešnoj prijavi
 
-> Napomena: dopuni ovaj deo po potrebi ako sistem ima i druge module (npr. upravljanje podacima nakon prijave, administraciju, itd.) — trenutno README pokriva ono što je vidljivo iz koda za prijavu/registraciju.
 
 ## Tehnologije
 
