@@ -1,51 +1,109 @@
-# Web Information System
+# Personal Finance Information System
 
-Jednostavan web sistem za autentifikaciju korisnika (prijava i registracija), razvijen u PHP-u sa organizacijom koda po MVC-sličnoj strukturi (`model` / `view` / `public`).
+A server-rendered PHP application for recording and reviewing personal income and expenses. Users can sign in, add transactions to meaningful categories, and keep a chronological overview of their financial activity. Administrators have a separate panel for managing user access and maintaining the category list.
 
-## O projektu
+## Features
 
-Projekat predstavlja osnovni informacioni sistem sa funkcionalnostima:
+### User dashboard
 
-- **Prijava korisnika** (login) putem email adrese i lozinke
-- **Registracija** novih korisnika
-- Upravljanje sesijama (PHP sessions) i prikaz poruka o greškama pri neuspešnoj prijavi
+- Email and password login
 
+- Session-based authentication and role-aware redirects
 
-## Tehnologije
+- Add income or expense transactions with a date, amount, type, and category
+
+- Category options filtered according to the selected transaction type
+
+- Personal transaction history ordered by date
+
+- Account logout
+
+### Admin panel
+
+- View all registered users and their account status
+
+- Activate or deactivate user accounts
+
+- Add income and expense categories
+
+- Delete categories
+
+- Separate access control for administrator accounts
+
+## Tech stack
 
 - PHP
-- HTML / CSS
-- MySQL (ili druga baza — dopuni prema `config.php`)
 
-## Struktura projekta
+- MySQL or MariaDB
+
+- PDO with prepared statements
+
+- HTML and CSS
+
+- PHP sessions for authentication
+
+The project follows a simple MVC-like layout: request and database handlers live in `model/`, page templates live in `view/`, and public styles and images live in `public/`.
+
+## Project structure
 
 ```
-web-information-system/
-├── model/       # logika za rad sa podacima (npr. provera korisnika, konekcija sa bazom)
-├── view/        # HTML/PHP prikazi (npr. registracija)
-├── public/      # javno dostupni resursi (CSS, JS, slike)
-├── index.php    # ulazna tačka aplikacije — forma za prijavu
-├── config.php   # konfiguracija (baza podataka i sl.) — nije verzionisan
+.
+├── index.php                  # Login entry point
+├── model/                     # Authentication and database handlers
+│   ├── add_category.php
+│   ├── add_transaction.php
+│   ├── check_user.php
+│   ├── delete_category.php
+│   ├── logout.php
+│   └── toggle_user_status.php
+├── view/
+│   ├── admin.php              # Administrator panel
+│   ├── dashboard.php          # User dashboard and transaction history
+│   └── register.php           # Registration form UI
+├── public/
+│   ├── css/                  # Page-specific stylesheets
+│   └── pictures/             # Image assets
 └── .gitignore
 ```
 
-## Pokretanje projekta
+## Local setup
 
-1. Klonirati repozitorijum:
+1. Clone the repository:
+
    ```bash
    git clone https://github.com/jelena-pavkovic/web-information-system.git
+   cd web-information-system
    ```
-2. Postaviti projekat na lokalni server sa PHP podrškom (npr. XAMPP, WAMP, MAMP ili PHP built-in server).
-3. Kreirati bazu podataka i podesiti konekciju u `config.php` (fajl nije uključen u repozitorijum iz bezbednosnih razloga — potrebno ga je kreirati ručno).
-4. Pokrenuti server i otvoriti `index.php` u browseru:
+
+1. Create a MySQL or MariaDB database and prepare the tables used by the application:
+  - `korisnik`
+  - `kategorija`
+  - `transakcija`
+
+1. Create a local `config.php` file in the project root. It must define a PDO connection in the `$pdo` variable. The file is intentionally ignored by Git because it contains local database credentials.
+
+   A minimal example is:
+
+   ```php
+   <?php
+   $pdo = new PDO(
+       'mysql:host=localhost;dbname=your_database;charset=utf8mb4',
+       'your_username',
+       'your_password',
+       [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
+   );
+   ```
+
+1. Run the application with Apache/XAMPP or PHP's built-in server:
+
    ```bash
    php -S localhost:8000
    ```
 
-## Autor
+1. Open [http://localhost:8000](http://localhost:8000) in your browser.
 
-Jelena Pavković
+## Current scope
 
-## Status
+This repository contains the login flow, authenticated dashboard, transaction entry, transaction listing, and administrator tools. The registration page is present as a form interface, but its server-side registration handler is not currently included in the repository.
 
-Projekat je u razvoju / školski projekat.
+Password hashing, CSRF protection, database migrations, and reporting or chart views would be sensible next steps for a production-ready version.
